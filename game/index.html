@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Heist — steal the vowels back</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div>
+      <h1>🕵️ VOWEL HEIST</h1>
+      <p class="tagline">The vowels have been stolen. Steal them back — one word at a time.</p>
+    </div>
+    <button id="btn-mute" type="button" class="icon-btn" aria-label="Toggle sound">🔊</button>
+  </header>
+
+  <main>
+    <!-- Title + how to play -->
+    <section id="screen-title" class="screen">
+      <div id="hero-art" class="hero-art" aria-hidden="true"></div>
+      <div class="morph-ladder title-ladder" aria-hidden="true">
+        <span class="title-ladder-label">🔀 MORPH:</span>
+        <span class="ladder-step done">COLD</span>
+        <span class="ladder-arrow">→</span>
+        <span class="ladder-step current"><span>C</span><span class="ladder-blank">·</span><span class="ladder-changed">R</span><span>D</span></span>
+        <span class="ladder-arrow">→</span>
+        <span class="ladder-step next">?</span>
+      </div>
+      <div class="morph-ladder title-ladder title-golden" aria-hidden="true">
+        <span class="title-golden-label">✦ GOLDEN VOWEL:</span>
+        <span class="golden-tile">E</span>
+        <span class="golden-tag">+100</span>
+        <span class="ladder-arrow">→</span>
+        <span class="golden-tag">+200</span>
+        <span class="ladder-arrow">→</span>
+        <span class="golden-tag">+300</span>
+        <span class="ladder-arrow">·</span>
+        <span class="golden-rule">3 IN A ROW</span>
+        <span class="golden-break">MISS LOSES GOLD</span>
+      </div>
+      <div class="morph-ladder title-ladder" aria-hidden="true">
+        <span class="title-golden-label">★ JACKPOT:</span>
+        <span class="golden-tag">+500</span>
+        <span class="ladder-arrow">·</span>
+        <span class="golden-rule">SOLVE ALL 3 GOLD</span>
+      </div>
+      <div class="morph-ladder title-ladder" aria-hidden="true">
+        <span class="title-thief-label">🦹 PENCURI VOKAL:</span>
+        <span class="thief-tag">−100 PTS</span>
+        <span class="ladder-arrow">·</span>
+        <span class="golden-break">WIN BACK IN 10S</span>
+      </div>
+      <div class="morph-ladder title-ladder" aria-hidden="true">
+        <span class="title-golden-label">🔒 VAULT:</span>
+        <span class="golden-tag">+200</span>
+        <span class="ladder-arrow">·</span>
+        <span class="golden-rule">5 RESCUES FILL THE METER</span>
+        <span class="ladder-arrow">·</span>
+        <span class="golden-rule">SOLVE IN 20S</span>
+        <span class="ladder-arrow">·</span>
+        <span class="golden-rule">MEGA +500 AT 8</span>
+      </div>
+      <div class="morph-ladder title-ladder" aria-hidden="true">
+        <span class="title-thief-label">🦹🦹 PENCURI GANDA:</span>
+        <span class="thief-tag">STEALS 2</span>
+        <span class="ladder-arrow">·</span>
+        <span class="golden-rule">FINAL + MID-GAME</span>
+        <span class="ladder-arrow">·</span>
+        <span class="golden-break">SAVE BOTH +100</span>
+      </div>
+      <div class="morph-ladder title-ladder" aria-hidden="true">
+        <span class="title-golden-label">⭐ KATA BURONAN ×2:</span>
+        <span class="golden-tag">+150</span>
+        <span class="ladder-arrow">·</span>
+        <span class="golden-rule">TWO WORDS · SOLVE CLEAN</span>
+      </div>
+      <div class="morph-ladder title-ladder" aria-hidden="true">
+        <span class="title-rocco-label">🦹 ROCCO CHASE:</span>
+        <span class="golden-tag">+300</span>
+        <span class="ladder-arrow">·</span>
+        <span class="golden-rule">VOWELS VANISH 1 BY 1</span>
+        <span class="ladder-arrow">·</span>
+        <span class="golden-break">CATCH HIM IN 15S</span>
+      </div>
+      <div class="morph-ladder title-ladder" aria-hidden="true">
+        <span class="title-anagram-label">🔀 ANAGRAM RUSH:</span>
+        <span class="golden-tag">+150</span>
+        <span class="ladder-arrow">·</span>
+        <span class="golden-rule">UNSCRAMBLE THE LETTERS · 8 WORDS</span>
+      </div>
+      <div class="howto">
+        <h2>How to play</h2>
+        <ul>
+          <li><b>The twist:</b> every word lost its vowels. Consonants stay — you put the vowels back.</li>
+          <li><b>⚠ Trap words:</b> some skeletons fit two or more words — <b>B_LL</b> could be BALL, BELL, BILL or BULL. Only the clue tells you which one. Fall for the wrong one and you lose a life.</li>
+          <li><b>⛓ Chain traps:</b> some rounds hide a whole chain on <b>one</b> skeleton — solve one word and the same skeleton comes back with a new clue and a different word. Up to five links per chain, and every link after the first pays a chain bonus.</li>
+          <li><b>🔀 Morph:</b> some rounds are a <b>word ladder</b> — solve a word and <b>one letter changes</b>, turning it into a new word with a new clue: COLD → CORD → WORD → WORM. Solve every step of the ladder; every step after the first pays a morph bonus.</li>
+          <li><b>🦹 Vowel Thief:</b> on some rounds a <b>rival thief</b> is lurking — fill two vowels and he snatches the first one back out of the word. Win the stolen letter back within <b>10 seconds</b> or he escapes with <b>100 points</b>. Win it back in time: <b>+25 pts</b>. On the <b>final thief round</b> of every mode — Classic 10, Blitz 12, Daily 10 — and in <b>Endless rounds 40 and 52</b>, he steals <b>two</b> vowels at once (Pencuri Ganda) — and now <b>mid-game too: Classic 5, Blitz 6</b> — win both back in time for a <b>+100 bonus</b>.</li>
+          <li><b>🦹 Rocco Chase:</b> on <b>round 1</b> Rocco runs off with the vowels — they vanish <b>one by one</b>, every 2 seconds. Type them back and solve the word within <b>15 seconds</b> for <b>+300 pts</b>. Solve it before he starts running and it pays the normal points only.</li>
+          <li><b>🔀 Anagram Rush:</b> a second mode — the letters of a word are <b>shuffled</b>. Tap the letters in order (or type them) to <b>unscramble</b> the word before the clock runs out. Each unscrambled word pays <b>+150 pts</b>. 8 words, 3 lives. In this mode H, S, R, M and P are letters — use the buttons for Hint, Skip, Pause and Mute.</li>
+          <li><b>⭐ Kata Buronan:</b> two words per game — the <b>first chain word</b> (Classic 5, Blitz 6, Endless 15, Daily 7) and a <b>second</b> (Classic 10, Blitz 12, Endless 35, Daily 5 — the last chain word, or the thief's last round where the game has only one chain word) — each wears a <b>gold badge</b>. Solve one <b>clean</b> — no hint, nothing lost to the thief — and it pays <b>+150 pts</b>. Fail it, skip it, time it out, or lose a letter to the thief, and the bounty is gone.</li>
+          <li><b>✦ Golden vowel:</b> three rounds per game hide a <b>golden vowel</b> — one blank struck gold. Solve a golden word and the gold pays <b>+100 pts</b> — solve golden rounds in a row and the gold grows: <b>+100, then +200, then +300</b>. Miss a golden word and the banked gold is lost. Solve all three golden rounds and win the <b>+500 jackpot</b>.</li>
+          <li><b>⚠⚠ Double trap:</b> the last trap round of each game hides <b>two</b> trap words in one round — dodge the first and a second one appears, same round, same clue rule.</li>
+          <li><b>Difficulty:</b> <b>Easy</b> gives you 4 lives and a 120 s Blitz clock; <b>Medium</b> 3 lives and 90 s; <b>Hard</b> 2 lives and 60 s. Harder words, tighter clock, fewer lives.</li>
+          <li><b>🎵 Music:</b> a soft heist tune plays while you play. <b>M</b> mutes it.</li>
+          <li><b>Guess:</b> type vowels on your keyboard (A E I O U) or tap the keys below. <b>Enter</b> submits, <b>Backspace</b> erases.</li>
+          <li><b>Clue:</b> each word comes with a one-line clue. Use it — some skeletons fit more than one word.</li>
+          <li><b>Score:</b> 100 pts per word + 10 per letter + a speed bonus, multiplied by your streak. <b>H</b> reveals a vowel (−25 pts). <b>S</b> skips a word.</li>
+          <li><b>Modes:</b> <b>Classic</b> — 10 rounds, one timer per word. <b>Blitz</b> — 90 seconds on the clock; every solve adds 4 s, every miss costs 5 s. <b>Endless</b> — 60 words that ramp Easy → Medium → Hard, 3 lives, chase the best score. <b>Daily Heist</b> — today's 10 rounds, the same for everyone. <b>Anagram Rush</b> — 8 words, unscramble the shuffled letters, +150 a word.</li>
+          <li><b>📅 Daily streak:</b> finish a Daily Heist with at least one word solved and your streak grows — +10 pts per streak day (up to +100) on your Daily score. Miss a day and it resets.</li>
+          <li><b>Survive:</b> 10 rounds, 3 lives. A wrong word or an empty timer costs a life. <b>P</b> pauses the game.</li>
+        </ul>
+      </div>
+      <div class="difficulty">
+        <p>Pick your difficulty:</p>
+        <div class="diff-row">
+          <button type="button" class="diff-btn" data-difficulty="easy">😊 Easy<br><span>4–5 letters · 25s · 4 lives · Blitz 120s</span></button>
+          <button type="button" class="diff-btn selected" data-difficulty="medium">🙂 Medium<br><span>6–7 letters · 20s · 3 lives · Blitz 90s</span></button>
+          <button type="button" class="diff-btn" data-difficulty="hard">😤 Hard<br><span>8–10 letters · 15s · 2 lives · Blitz 60s</span></button>
+        </div>
+      </div>
+      <div class="difficulty">
+        <p>Pick your mode:</p>
+        <div class="diff-row">
+          <button type="button" class="mode-btn selected" data-mode="classic">📖 Classic<br><span>10 rounds · timer per word</span></button>
+          <button type="button" class="mode-btn" data-mode="blitz">⚡ Blitz<br><span>90 s clock · solve +4 s · miss −5 s</span></button>
+          <button type="button" class="mode-btn" data-mode="endless">♾️ Endless<br><span>60 words · ramps Easy → Hard</span></button>
+          <button type="button" class="mode-btn" data-mode="daily">📅 Daily Heist<br><span id="daily-label">today's 10 words · same for all</span></button>
+          <button type="button" class="mode-btn" data-mode="anagram">🔀 Anagram Rush<br><span>8 words · unscramble the letters</span></button>
+        </div>
+      </div>
+      <button id="btn-start" type="button" class="big-btn">▶ Start the heist</button>
+      <p class="best-line">Best score: <b id="best-title">0</b></p>
+      <p class="keys-line">Keyboard: vowels to fill · Enter submit · Backspace erase · H hint · S skip · P pause · M mute</p>
+    </section>
+
+    <!-- Play -->
+    <section id="screen-play" class="screen" hidden>
+      <div class="hud">
+        <div class="hud-item">Score<br><b id="hud-score">0</b></div>
+        <div class="hud-item">Best<br><b id="hud-best">0</b></div>
+        <div class="hud-item"><span id="hud-round">Round 1 / 10</span><br><span id="hud-dots" class="dots">○○○○○○○○○○</span></div>
+        <div class="hud-item">Lives<br><b id="hud-lives">♥♥♥</b></div>
+        <div class="hud-item"><span id="hud-streak" class="streak"></span><span id="hud-golden" class="golden-streak" hidden></span><span id="hud-thief" class="thief-chip" hidden></span><span id="hud-vault" class="vault-meter"></span></div>
+      </div>
+      <div class="timer"><div id="timer-fill"></div><span id="timer-text">20s</span></div>
+      <p id="paused-banner" class="paused-banner" hidden>⏸ Paused — press P to resume</p>
+      <p class="clue-label">Clue <span id="wanted-chip" class="wanted-chip" hidden>⭐ KATA BURONAN +150</span></p>
+      <p id="clue" class="clue">…</p>
+      <div class="play-row">
+        <div id="mascot-play" class="mascot-play" aria-hidden="true"></div>
+        <div class="tiles-wrap">
+          <p id="trap-banner" class="trap-banner" hidden>⚠ Trap word — this skeleton fits more than one word. The clue decides!</p>
+          <p id="golden-banner" class="golden-banner" hidden>✦ GOLDEN VOWEL — one golden blank pays +100 if you solve this word!</p>
+          <p id="thief-banner" class="thief-banner" hidden>🦹 PENCURI VOKAL is lurking — a rival thief haunts this round!</p>
+          <p id="rocco-banner" class="rocco-banner" hidden>🦹 ROCCO IS RUNNING!</p>
+          <p id="anagram-banner" class="anagram-banner" hidden>🔀 ANAGRAM RUSH!</p>
+          <div id="tiles" class="tiles" aria-label="Word skeleton"></div>
+          <div id="morph-ladder" class="morph-ladder" hidden></div>
+        </div>
+      </div>
+      <p id="message" class="message" role="status"></p>
+      <p id="gain-pop" class="gain-pop" aria-hidden="true"></p>
+      <div id="vowel-keys" class="vowel-keys"></div>
+      <div class="action-row">
+        <button id="btn-submit" type="button" class="action-btn primary">✓ Submit (Enter)</button>
+        <button id="btn-hint" type="button" class="action-btn">💡 Hint −25 (H)</button>
+        <button id="btn-skip" type="button" class="action-btn">⏭ Skip (S)</button>
+        <button id="btn-pause" type="button" class="action-btn">⏸ Pause (P)</button>
+        <button id="btn-menu" type="button" class="action-btn">✕ Menu</button>
+      </div>
+      <div id="stakes-panel" class="stakes-panel" aria-label="What's at stake"></div>
+    </section>
+
+    <!-- Game over -->
+    <section id="screen-over" class="screen" hidden>
+      <div id="loot-art" class="loot-art" aria-hidden="true"></div>
+      <div class="over-row">
+        <div id="mascot-over" class="mascot-over" aria-hidden="true"></div>
+        <p id="rocco-line" class="rocco-line"></p>
+      </div>
+      <h2>🏆 The heist is over!</h2>
+      <div id="morph-climbed" class="morph-ladder" hidden></div>
+      <p id="new-best" class="new-best" hidden>🎉 New best score!</p>
+      <p class="final-score"><span id="final-score">0</span> pts</p>
+      <!-- Score Ledger (r62): the bonus breakdown — filled by render.js -->
+      <p id="final-ledger" class="ledger" hidden></p>
+      <p id="final-grade" class="grade">—</p>
+      <p id="final-solved" class="stats">0 / 10 words</p>
+      <p id="final-streak" class="stats">Best streak: 0</p>
+      <p id="final-golden" class="stats" hidden></p>
+      <p id="final-jackpot" class="stats" hidden></p>
+      <p id="final-thief" class="stats" hidden></p>
+      <p id="daily-streak" class="stats" hidden></p>
+      <button id="btn-again" type="button" class="big-btn">↻ Play again (R)</button>
+      <p class="keys-line">Press R or Enter to play again.</p>
+    </section>
+  </main>
+
+  <footer class="foot">Vowel Heist — an original word game. No sign-up, no network, just vowels.</footer>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

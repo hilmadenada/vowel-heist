@@ -1,0 +1,224 @@
+/* Vowel Heist — dark "heist at night" look: deep ink, gold, cream. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #14101d radial-gradient(ellipse 80% 50% at 50% -10%, #3a2f10 0%, #14101d 60%);
+  color: #f3ead3;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+#app { max-width: 760px; margin: 0 auto; padding: 16px 20px 28px; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+h1 { margin: 4px 0 2px; font-size: 40px; letter-spacing: 2px; color: #f5c542; text-shadow: 0 3px 0 #7a5b00; }
+.tagline { margin: 0; color: #cbbf9e; font-size: 15px; }
+.icon-btn { background: #241d38; color: #f3ead3; border: 2px solid #4a3f66; border-radius: 10px; font-size: 20px; padding: 6px 10px; cursor: pointer; }
+.screen { margin-top: 18px; }
+.howto { background: #1e1830; border: 2px solid #4a3f66; border-radius: 14px; padding: 10px 18px; }
+.howto h2 { margin: 0 0 6px; color: #f5c542; font-size: 20px; }
+.howto ul { margin: 0; padding-left: 20px; }
+.howto li { margin: 4px 0; line-height: 1.4; font-size: 15px; }
+.howto b { color: #f5c542; }
+.difficulty { margin: 10px 0 4px; text-align: center; }
+.difficulty p { margin: 0 0 8px; font-weight: 600; }
+.diff-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.diff-btn { background: #241d38; color: #f3ead3; border: 2px solid #4a3f66; border-radius: 12px; padding: 10px 16px; font-size: 16px; cursor: pointer; line-height: 1.3; }
+.diff-btn span { font-size: 12px; color: #cbbf9e; }
+.diff-btn.selected { border-color: #f5c542; background: #3a2f10; box-shadow: 0 0 0 2px #f5c54233; }
+.mode-btn { background: #241d38; color: #f3ead3; border: 2px solid #4a3f66; border-radius: 12px; padding: 10px 16px; font-size: 16px; cursor: pointer; line-height: 1.3; }
+.mode-btn span { font-size: 12px; color: #cbbf9e; }
+.mode-btn.selected { border-color: #f5c542; background: #3a2f10; box-shadow: 0 0 0 2px #f5c54233; }
+.paused-banner { text-align: center; font-size: 18px; font-weight: 800; color: #ffb84d; margin: 8px 0 0; }
+.gain-pop { text-align: center; min-height: 0; margin: 0; font-size: 24px; font-weight: 900; color: #57c465; opacity: 0; }
+.gain-pop.show { animation: floatUp 0.9s ease-out forwards; }
+@keyframes floatUp { 0% { opacity: 0; transform: translateY(8px) scale(0.8); } 25% { opacity: 1; transform: translateY(0) scale(1.15); } 100% { opacity: 0; transform: translateY(-22px) scale(1); } }
+/* Juice (game-feel): brief, exaggerated, and always back to rest. */
+.tile.blank.filled { animation: tilePop 0.18s ease-out; }
+@keyframes tilePop { 0% { transform: scale(0.7); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.tiles.shake { animation: shake 0.4s ease-in-out; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.tiles.bounce { animation: bounce 0.45s ease-out; }
+@keyframes bounce { 0% { transform: scale(1); } 35% { transform: scale(1.06); } 70% { transform: scale(0.98); } 100% { transform: scale(1); } }
+.streak.hot { animation: streakPulse 0.9s infinite; }
+@keyframes streakPulse { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+  .tile.blank.filled, .tiles.shake, .tiles.bounce, .streak.hot, .gain-pop.show { animation: none; }
+  .gain-pop.show { opacity: 1; }
+}
+/* --- Illustrated art (art.js): vault, Rocco, loot --- */
+.hero-art { position: relative; display: flex; justify-content: center; align-items: center; margin: 2px auto 10px; max-width: 460px; }
+.hero-art svg:first-child { width: 100%; max-width: 300px; height: auto; }
+.hero-art svg:last-child { position: absolute; width: 44%; max-width: 150px; bottom: -6px; right: 6px; animation: mascotBob 3.2s ease-in-out infinite; }
+.vault-wheel { transform-origin: 160px 160px; animation: wheelTurn 40s linear infinite; }
+@keyframes wheelTurn { to { transform: rotate(360deg); } }
+@keyframes mascotBob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
+.play-row { display: flex; gap: 10px; align-items: flex-start; justify-content: center; }
+.mascot-play { flex: 0 0 84px; margin-top: 2px; }
+.mascot-play svg { width: 84px; height: auto; animation: mascotBob 3.2s ease-in-out infinite; }
+.mascot-play .mascot-happy { animation: happyBounce 0.7s ease-out; }
+@keyframes happyBounce { 0% { transform: translateY(0); } 35% { transform: translateY(-12px); } 70% { transform: translateY(2px); } 100% { transform: translateY(0); } }
+.mascot-play .mascot-sad { animation: sadDroop 0.7s ease-out; }
+@keyframes sadDroop { 0% { transform: translateY(0); } 40% { transform: translateY(5px); } 100% { transform: translateY(0); } }
+.loot-art { display: flex; justify-content: center; margin: 0 auto 4px; max-width: 340px; }
+.loot-art svg { width: 100%; height: auto; }
+/* Rocco on the game-over screen: reacts to the grade. */
+.over-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 2px auto 4px; max-width: 520px; }
+.mascot-over { flex: 0 0 96px; }
+.mascot-over svg { width: 96px; height: auto; animation: mascotBob 3.2s ease-in-out infinite; }
+.rocco-line { margin: 0; font-size: 17px; font-style: italic; color: #f3ead3; text-align: left; }
+.tiles-wrap { flex: 1; min-width: 0; }
+.trap-banner { margin: 0 0 8px; padding: 7px 10px; text-align: center; font-size: 14px; font-weight: 800; color: #ffd75e; background: #3a2f10; border: 2px dashed #f5c542; border-radius: 10px; }
+/* A chain trap gets its own colour: the same skeleton, link after link. */
+.trap-banner.chain { color: #d9b8ff; background: #2a1a3a; border-color: #b678ff; border-style: double; }
+.trap-banner.morph { color: #a5f3c0; background: #0f2a1e; border-color: #4ade80; border-style: solid; }
+/* Golden-vowel banner: struck gold, dark text. */
+.golden-banner { margin: 0 0 8px; padding: 7px 10px; text-align: center; font-size: 14px; font-weight: 800; color: #241a00; background: #f5c542; border: 2px solid #ffd75e; border-radius: 10px; }
+.golden-banner[hidden] { display: none; }
+/* Wanted Word (r59): gold chip on the Clue line; tiles wear a gold outline. */
+.wanted-chip { color: #ffd75e; font-weight: 800; margin-left: 8px; }
+.wanted-chip[hidden] { display: none; }
+.tiles.wanted { outline: 2px solid #ffd75e; outline-offset: 4px; border-radius: 12px; }
+/* Thief banner: dark red; names the stolen letter after he strikes. */
+.thief-banner { margin: 0 0 8px; padding: 7px 10px; text-align: center; font-size: 14px; font-weight: 800; color: #ffb3c0; background: #2a0f1e; border: 2px solid #ff5d73; border-radius: 10px; }
+.thief-banner[hidden] { display: none; }
+/* Rocco Chase banner (r64): warm orange — a race, not a theft. */
+.rocco-banner { margin: 0 0 8px; padding: 7px 10px; text-align: center; font-size: 14px; font-weight: 800; color: #ffd9a0; background: #2a1a0f; border: 2px solid #ff9a3d; border-radius: 10px; }
+.rocco-banner[hidden] { display: none; }
+.anagram-banner { margin: 0 0 8px; padding: 7px 10px; text-align: center; font-size: 14px; font-weight: 800; color: #e9d5ff; background: #1e1030; border: 2px solid #c084fc; border-radius: 10px; }
+.anagram-banner[hidden] { display: none; }
+/* Engraved tiles: consonants are struck gold, blanks carry a keyhole. */
+.tile.consonant { background: radial-gradient(circle at 35% 30%, #ffe98a 0%, #f5c542 55%, #d9a41f 100%); }
+.tile.blank { background: #241d38 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='18' viewBox='0 0 14 18'%3E%3Ccircle cx='7' cy='5' r='4' fill='%234a3f66'/%3E%3Cpath d='M5 8h4l2 9H3z' fill='%234a3f66'/%3E%3C/svg%3E") no-repeat right 4px bottom 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .vault-wheel, .hero-art svg:last-child, .mascot-play svg { animation: none; }
+}
+.big-btn { display: block; margin: 10px auto 4px; background: #f5c542; color: #241a00; border: none; border-radius: 12px; padding: 12px 34px; font-size: 20px; font-weight: 800; cursor: pointer; }
+.big-btn:hover { background: #ffd75e; }
+.best-line, .keys-line { text-align: center; color: #cbbf9e; font-size: 13px; margin: 6px 0; }
+.hud { display: flex; justify-content: space-between; gap: 8px; background: #1e1830; border: 2px solid #4a3f66; border-radius: 12px; padding: 10px 14px; font-size: 14px; color: #cbbf9e; }
+.hud b { color: #f5c542; font-size: 18px; }
+.hud .dots { letter-spacing: 2px; }
+.hud .streak { color: #ff9a3d; font-weight: 700; }
+/* Golden streak chip in the HUD: banked gold in a row. */
+.hud .golden-streak { color: #ffd75e; font-weight: 800; margin-left: 8px; }
+.golden-streak[hidden] { display: none; }
+/* Thief's ransom chip in the HUD: seconds left + price. */
+.hud .thief-chip { color: #ff8fa3; font-weight: 800; margin-left: 8px; }
+.thief-chip[hidden] { display: none; }
+/* Vault meter in the HUD: gold, always visible; pulses when full. */
+.hud .vault-meter { color: #ffd75e; font-weight: 800; margin-left: 8px; }
+.hud .vault-meter.full { color: #ffe98a; animation: streakPulse 0.9s infinite; }
+#hud-lives { color: #ff5d73; }
+#hud-lives.low { animation: pulse 0.8s infinite; }
+@keyframes pulse { 50% { opacity: 0.4; } }
+.timer { position: relative; height: 18px; background: #241d38; border-radius: 9px; margin: 14px 0 4px; overflow: hidden; }
+#timer-fill { height: 100%; width: 100%; background: #57c465; border-radius: 9px; transition: width 1s linear; }
+#timer-fill.low { background: #ff5d73; }
+#timer-text { position: absolute; right: 8px; top: 0; font-size: 12px; line-height: 18px; color: #fff; font-weight: 700; }
+.clue-label { margin: 12px 0 0; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #cbbf9e; }
+.clue { margin: 2px 0 14px; font-size: 20px; font-style: italic; }
+.tiles { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; margin: 6px 0 10px; min-height: 56px; }
+.anagram-pool { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; margin: 10px 0 0; }
+.tile.pool { cursor: pointer; background: #2c2350; border: 2px solid #6a5f9e; color: #fff; }
+.tile.pool:not(.used):hover { background: #3d2f6e; }
+.tile.pool.used { opacity: .3; cursor: default; border-style: dashed; }
+.tile { width: 46px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; border-radius: 10px; box-shadow: 0 3px 0 #00000055; }
+.tile.consonant { background: #f5c542; color: #241a00; }
+.tile.blank { background: #241d38; border: 2px dashed #8a7fb0; color: #fff; }
+/* Morph changed letter: green. Before good/bad, so submit feedback wins. */
+.tile.changed { background: #4ade80; border-color: #2f9e57; border-style: solid; color: #06210f; }
+/* Morph ladder strip: solved as words, current as skeleton, future '?'. [hidden] wins off morph rounds. */
+.morph-ladder { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; font-size: 20px; }
+.morph-ladder[hidden] { display: none; }
+.ladder-step { font-size: 20px; font-weight: 700; letter-spacing: 3px; padding: 5px 11px; border-radius: 6px; color: #e8f5ec; }
+.ladder-step.done { color: #9db8a6; }
+.ladder-step.current { background: #123524; border: 1px solid #4ade80; color: #fff; }
+.ladder-step.next { color: #5f6f66; border: 1px dashed #3a4a42; }
+/* Frozen step (thief escaped): dark red. Threatened step: red border on the green current step. */
+.ladder-step.frozen { background: #2a0f1e; border: 1px solid #ff5d73; color: #ff8fa3; }
+.ladder-step.current.threat { border-color: #ff5d73; }
+/* Chain strip: same strip in purple; broken link reads red like the frozen step. */
+.chain-ladder .ladder-step.done { color: #b9a8d9; }
+.chain-ladder .ladder-step.current { background: #2a1a3a; border-color: #b678ff; }
+.chain-ladder .ladder-step.next { border-color: #5a4a72; }
+.chain-ladder .ladder-step.broken { background: #2a0f1e; border: 1px solid #ff5d73; color: #ff8fa3; }
+/* Stakes panel (r38): everything the thief can take, at the bottom of the play frame. */
+.stakes-panel { margin: 8px 0 0; padding: 8px 14px; border: 1px solid #3a4a42; border-radius: 10px; background: #0d1512; }
+.stakes-title { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 4px; font-size: 15px; font-weight: 800; letter-spacing: 2px; color: #f5c542; }
+.stakes-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 2px 0; }
+.stakes-label { font-size: 15px; font-weight: 800; letter-spacing: 1px; color: #e8f5ec; min-width: 86px; }
+.stakes-text { font-size: 17px; font-weight: 700; color: #9db8a6; }
+.stakes-text.gold { color: #ffd75e; }
+.stakes-strip { margin: 0; }
+/* Ransom row (r41): while the ransom ticks, the row flashes red and names the countdown. */
+.stakes-row.ransom-live { background: #3d0f1a; border-radius: 8px; box-shadow: inset 0 0 0 1px #ff5d73; animation: stakes-flash 1s ease-in-out infinite; }
+.stakes-ransom { font-size: 17px; font-weight: 800; color: #ff8fa3; white-space: nowrap; }
+@keyframes stakes-flash { 0%, 100% { background: #3d0f1a; } 50% { background: #5c1626; } }
+/* Rescue row (r44): won back in time, the row flashes green and names the +25. */
+.stakes-row.rescued { background: #0f2e1a; border-radius: 8px; box-shadow: inset 0 0 0 1px #4ade80; animation: stakes-rescue 1s ease-in-out infinite; }
+.stakes-rescued { font-size: 17px; font-weight: 800; color: #86efac; white-space: nowrap; }
+@keyframes stakes-rescue { 0%, 100% { background: #0f2e1a; } 50% { background: #14532d; } }
+/* Rescue streak (r47): PENYELAMAT badge on the title line — every 3rd pays +50. */
+.stakes-streak { font-size: 15px; line-height: 1; font-weight: 800; letter-spacing: 0; color: #86efac; }
+.stakes-streak.bonus { animation: stakes-rescue 1s ease-in-out infinite; }
+.ladder-changed { color: #4ade80; }
+.ladder-blank { color: #5f6f66; }
+.ladder-arrow { color: #5f6f66; font-weight: 700; }
+.title-ladder-label { font-size: 16px; font-weight: 700; color: #f5c542; letter-spacing: 1px; }
+/* Golden vowel on the title frame: one gold tile + +100 → +200 streak tags. Static HTML. */
+.title-golden-label { font-size: 16px; font-weight: 700; color: #ffd75e; letter-spacing: 1px; }
+.golden-tile { width: 34px; height: 40px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; border-radius: 8px; background: radial-gradient(circle at 35% 30%, #fff3b0 0%, #ffd75e 55%, #f5c542 100%); border: 2px solid #ffd75e; color: #241a00; box-shadow: 0 3px 0 #00000055; }
+.golden-tag { font-size: 20px; font-weight: 800; color: #ffd75e; }
+/* Streak rules on the title frame: +100 → +200 → +300 needs 3 in a row; a miss forfeits banked gold. */
+.golden-rule { font-size: 16px; font-weight: 800; color: #ffd75e; letter-spacing: 1px; }
+.golden-break { font-size: 16px; font-weight: 800; color: #ff5d73; letter-spacing: 1px; }
+/* Thief on the title frame: one tag line naming the rival and its stakes. Static HTML. */
+.title-thief-label { font-size: 16px; font-weight: 700; color: #ff5d73; letter-spacing: 1px; }
+.thief-tag { font-size: 20px; font-weight: 800; color: #ff5d73; }
+/* Rocco Chase on the title frame (r64): warm orange — a race, not a theft. */
+.title-rocco-label { font-size: 16px; font-weight: 700; color: #ff9a3d; letter-spacing: 1px; }
+.title-anagram-label { font-size: 16px; font-weight: 700; color: #c084fc; letter-spacing: 1px; }
+.tile.blank.empty { border-style: dashed; }
+.tile.blank.active { border-color: #f5c542; border-style: solid; box-shadow: 0 0 0 3px #f5c54244; }
+/* Golden blank: struck gold. Before good/bad, so submit feedback wins. */
+.tile.blank.golden { background: radial-gradient(circle at 35% 30%, #fff3b0 0%, #ffd75e 55%, #f5c542 100%); border-color: #ffd75e; border-style: solid; color: #241a00; }
+/* Stolen blank: dark red wound until won back. */
+.tile.blank.stolen { background: #2a0f1e; border-color: #ff5d73; border-style: solid; color: #ff8fa3; }
+.tile.blank.good { background: #2c7a3f; border-color: #57c465; border-style: solid; }
+.tile.blank.bad { background: #7a2c3f; border-color: #ff5d73; border-style: solid; }
+.message { min-height: 26px; margin: 4px 0 10px; text-align: center; font-size: 17px; font-weight: 700; }
+.message[hidden] { display: none; }
+.message.good { color: #57c465; }
+.message.bad { color: #ff5d73; }
+.message.thief { color: #ff8fa3; }
+.message.rescued { color: #86efac; }
+.message.vault { color: #ffd75e; }
+.message.hint { color: #7ec8ff; }
+.message.warn { color: #ffb84d; }
+.message.info { color: #cbbf9e; }
+.vowel-keys { display: flex; gap: 8px; justify-content: center; margin: 6px 0 12px; }
+.vowel-key { width: 56px; height: 56px; font-size: 26px; font-weight: 800; background: #2c2350; color: #fff; border: 2px solid #6a5f9e; border-radius: 12px; cursor: pointer; }
+.vowel-key:hover { background: #3d2f6e; }
+.action-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.action-btn { background: #241d38; color: #f3ead3; border: 2px solid #4a3f66; border-radius: 10px; padding: 10px 14px; font-size: 15px; cursor: pointer; }
+.action-btn.primary { background: #f5c542; color: #241a00; border-color: #f5c542; font-weight: 800; }
+.action-btn:disabled { opacity: 0.4; cursor: default; }
+.final-score { font-size: 56px; font-weight: 900; color: #f5c542; text-align: center; margin: 4px 0; }
+/* Score Ledger (r62): compact gold line under the final score; chips never split mid-chip. */
+.ledger { text-align: center; color: #ffd75e; font-weight: 700; font-size: 15px; margin: 0 0 4px; }
+.ledger .lg-chip { white-space: nowrap; }
+.grade { text-align: center; font-size: 22px; font-weight: 800; margin: 2px 0; }
+.stats { text-align: center; color: #cbbf9e; margin: 2px 0; }
+.new-best { text-align: center; color: #57c465; font-weight: 800; font-size: 18px; margin: 4px 0; }
+#screen-over h2 { text-align: center; margin: 12px 0; }
+.foot { margin-top: 22px; text-align: center; color: #8a7fb0; font-size: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 560px) {
+  h1 { font-size: 30px; }
+  .tile { width: 36px; height: 46px; font-size: 22px; }
+  .vowel-key { width: 48px; height: 48px; font-size: 22px; }
+  .hud { flex-wrap: wrap; }
+  .play-row { flex-direction: column; align-items: center; }
+  .mascot-play { flex-basis: auto; margin-top: 0; }
+  .mascot-play svg { width: 64px; }
+  .tiles-wrap { width: 100%; }
+}
